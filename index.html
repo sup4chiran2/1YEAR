@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>365 Days With You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      font-family: 'Open Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .container {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      color: #ff4b5c;
+    }
+    .timer {
+      font-size: 1.5em;
+      margin: 20px 0;
+      color: #333;
+    }
+    .timeline {
+      max-width: 600px;
+      margin: 50px auto;
+      text-align: left;
+    }
+    .event {
+      background: #fff;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-left: 5px solid #ff4b5c;
+      border-radius: 5px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      display: none;
+    }
+    .final {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 2em;
+      color: #4b2c5e;
+      font-weight: bold;
+    }
+    .heart {
+      animation: pulse 1.5s infinite;
+      color: #ff4b5c;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .reveal-btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #ff4b5c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+    .reveal-btn:hover {
+      background-color: #e04353;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>1 Year With You, my choochi bole gediya 💖</h1>
+    <div class="timer" id="timer">Loading...</div>
+
+    <button class="reveal-btn" onclick="revealNext()">Click to reveal a memory ✨</button>
+
+    <div class="timeline" id="timeline">
+      <div class="event">
+        <h3>me and my babys endless yaps began...july 19th</h3>
+        <p>i sent that "Lehansa" text shaking🥹❤️.</p>
+      </div>
+      <div class="event">
+        <h3>first mention of "GOALS"(making babies🥹🥹❤️)...july 26</h3>
+        <p>both got to know how badly we wanted to do each other😭😭❤️‍🩹❤️‍🩹❤️❤️</p>
+      </div>
+      <div class="event">
+        <h3>Aug 1, 2024</h3>
+        <p>We officially became us 💕 the day my chootii became mine❤️</p>
+      </div>
+      <div class="event">
+        <h3>the day bole told me "we'd chat after exams"(start of ammas issues🥹❤️‍🩹)...august 12</h3>
+        <p>i said "i'll wait" with the heaviest heart and with a smile shattered to millions</p>
+      </div>
+      <div class="event">
+        <h3>Telegram Talks❤️</h3>
+        <p>We found our secret space away from the world❤️❤️❤️.</p>
+      </div>
+      <div class="event">
+        <h3>No Contact Pact(we need to focus on exams phase🥹❤️‍🩹)</h3>
+        <p>We held on... even in silence.</p>
+      </div>
+      <div class="event">
+        <h3>had our first ever argument🥹❤️‍🩹...september 21</h3>
+        <p>we were just trying to love each other the best❤️<br>ps randuwakuth one idala hitla😭😭❤️‍🩹❤️‍🩹❤️❤️</p>
+      </div>
+      <div class="event">
+        <h3>both said "i love you" properly for the first time...november 24</h3>
+        <p>right before the exam,chootii helped me with 3 words more than anyone else could with a miracle❤️.</p>
+      </div>
+      <div class="event">
+        <h3>went on our first date(my choochii girls 19th🥰🥳)...january 20</h3>
+        <p>the closest to heaven iv ever been ❤️❤️❤️</p>
+      </div>
+      <div class="event">
+        <h3>met at werahara for license work...jan 29</h3>
+        <p>held onto your hand with both our sweta pooled in their😭😭❤️‍🩹❤️‍🩹❤️❤️(wouldnt dare let go)<br>the car ride..❤️.</p>
+      </div>
+      <div class="event">
+        <h3>celebrated my 20th with the love of my life🥰🥰🥰..may 6</h3>
+        <p>through all the troubles, our love found its way for us to meet that day</p>
+      </div>
+      <div class="event">
+        <h3>Pink Lip Smiles, Messy Hair, Pretty Hands</h3>
+        <p>I kept falling for you, little by little.</p>
+      </div>
+    </div>
+
+    <div class="final" id="finalMessage" style="display: none;">
+      <span class="heart">❤️</span><br>
+      365 days down,<br>
+      Forever to go 💫<br>
+      Our story continues...
+    </div>
+  </div>
+
+  <script>
+    const startDate = new Date("August 1, 2024 00:00:00").getTime();
+    const timerElement = document.getElementById("timer");
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      timerElement.innerHTML = `${days} days, ${hours} hrs, ${minutes} mins, ${seconds} secs`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    const events = document.querySelectorAll('.event');
+    let current = 0;
+
+    function revealNext() {
+      if (current < events.length) {
+        events[current].style.display = 'block';
+        current++;
+        if (current === events.length) {
+          document.querySelector('.reveal-btn').innerText = "Show final message 💞";
+        }
+      } else {
+        document.getElementById('finalMessage').style.display = 'block';
+        document.querySelector('.reveal-btn').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
